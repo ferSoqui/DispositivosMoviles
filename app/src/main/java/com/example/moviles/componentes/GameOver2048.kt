@@ -13,24 +13,23 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val tileSize = 64.dp
-private val tileSpacing = 12.dp
-private val boardSize = 316.dp
-
 @Preview(showBackground = true)
 @Composable
-fun GameOverScreen() {
+fun PantallaGameOver() {
+
     Column(
         modifier = Modifier
-            .background(Color(0xFFFAF8EF))
-            .padding(top = 32.dp),
+            .fillMaxWidth(1f)
+            .background(Color(0xFFFAF8EF)),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
+        Spacer(modifier = Modifier.height(32.dp))
 
         Text(
             text = "Game Over",
             fontSize = 36.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.ExtraBold,
             color = Color(0xFF776E65)
         )
 
@@ -44,118 +43,154 @@ fun GameOverScreen() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Board()
-        }
+        Tablero()
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        ActionButtons()
+        Botones()
     }
 }
 
 
-
 @Composable
-fun Board() {
+fun Tablero() {
+
     Box(
         modifier = Modifier
-            .size(boardSize)
+            .size(320.dp)
             .background(Color(0xFFBBADA0), RoundedCornerShape(16.dp))
-            .padding(tileSpacing)
+            .padding(12.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(tileSpacing)
-        ) {
-            RowTiles("2", "32", "2", "4")
-            RowTiles("4", "64", "4", "128")
-            RowTiles("8", "256", "512", "8")
-            RowTiles("4", "8", "2", "4")
+
+        Column {
+
+            Fila1()
+            Spacer(modifier = Modifier.height(12.dp))
+            Fila2()
+            Spacer(modifier = Modifier.height(12.dp))
+            Fila3()
+            Spacer(modifier = Modifier.height(12.dp))
+            Fila4()
         }
     }
 }
 
+
 @Composable
-fun RowTiles(a: String, b: String, c: String, d: String) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(tileSpacing)
-    ) {
-        Tile(a)
-        Tile(b)
-        Tile(c)
-        Tile(d)
+fun Fila1() {
+    Row {
+        Cuadro("2", Color(0xFFEEE4DA))
+        Espacio()
+        Cuadro("32", Color(0xFFF67C5F))
+        Espacio()
+        Cuadro("2", Color(0xFFEEE4DA))
+        Espacio()
+        Cuadro("4", Color(0xFFEDE0C8))
     }
 }
 
-
+@Composable
+fun Fila2() {
+    Row {
+        Cuadro("4", Color(0xFFEDE0C8))
+        Espacio()
+        Cuadro("64", Color(0xFFF65E3B))
+        Espacio()
+        Cuadro("4", Color(0xFFEDE0C8))
+        Espacio()
+        Cuadro("128", Color(0xFFEDCF72))
+    }
+}
 
 @Composable
-fun Tile(value: String) {
-
-    val background = when (value) {
-        "2" -> Color(0xFFEEE4DA)
-        "4" -> Color(0xFFEDE0C8)
-        "8" -> Color(0xFFF2B179)
-        "32" -> Color(0xFFF67C5F)
-        "64" -> Color(0xFFF65E3B)
-        "128", "256", "512" -> Color(0xFFEDCF72)
-        else -> Color(0xFFCDC1B4)
+fun Fila3() {
+    Row {
+        Cuadro("8", Color(0xFFF2B179))
+        Espacio()
+        Cuadro("256", Color(0xFFEDCF72))
+        Espacio()
+        Cuadro("512", Color(0xFFEDCF72))
+        Espacio()
+        Cuadro("8", Color(0xFFF2B179))
     }
+}
 
-    val textColor =
-        if (value == "2" || value == "4") Color(0xFF776E65) else Color.White
+@Composable
+fun Fila4() {
+    Row {
+        Cuadro("4", Color(0xFFEDE0C8))
+        Espacio()
+        Cuadro("8", Color(0xFFF2B179))
+        Espacio()
+        Cuadro("2", Color(0xFFEEE4DA))
+        Espacio()
+        Cuadro("4", Color(0xFFEDE0C8))
+    }
+}
+
+/* ---------- CUADRO ---------- */
+
+@Composable
+fun Cuadro(texto: String, color: Color) {
 
     Box(
         modifier = Modifier
-            .size(tileSize)
-            .background(background, RoundedCornerShape(12.dp)),
+            .size(64.dp)
+            .background(color, RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = value,
+            text = texto,
             fontSize = 20.sp,
-            fontWeight = FontWeight.Bold,
-            color = textColor
+            color = Color.White,
+            fontWeight = FontWeight.Bold
         )
     }
 }
 
+@Composable
+fun Espacio() {
+    Spacer(modifier = Modifier.width(12.dp))
+}
 
 
 @Composable
-fun ActionButtons() {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        ButtonBox("Play Again", true)
-        ButtonBox("Undo", false)
+fun Botones() {
+
+    Row {
+
+        Box(
+            modifier = Modifier
+                .width(140.dp)
+                .height(52.dp)
+                .background(Color(0xFF9E8F80), RoundedCornerShape(16.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Play Again",
+                fontSize = 16.sp,
+                color = Color.White
+            )
+        }
+
+        Spacer(modifier = Modifier.width(16.dp))
+
+        Box(
+            modifier = Modifier
+                .width(100.dp)
+                .height(52.dp)
+                .background(Color(0xFFE0DDD6), RoundedCornerShape(16.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Undo",
+                fontSize = 16.sp,
+                color = Color(0xFFB5AEA4)
+            )
+        }
     }
 }
 
-@Composable
-fun ButtonBox(text: String, active: Boolean) {
-
-    val bg = if (active) Color(0xFF9E8F80) else Color(0xFFF7F6F2)
-    val txt = if (active) Color.White else Color(0xFFB5AEA4)
-
-    Box(
-        modifier = Modifier
-            .width(150.dp)
-            .height(52.dp)
-            .background(bg, RoundedCornerShape(16.dp)),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold,
-            color = txt
-        )
-    }
-}
 
 
