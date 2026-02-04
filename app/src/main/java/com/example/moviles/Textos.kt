@@ -26,9 +26,9 @@ fun MyTextView(){
         text = stringResource(R.string.hello_world),
         color = Color.Blue,
         fontSize = 80.sp,
-        fontStyle = FontStyle.Italic,
-        fontWeight = FontWeight.Light,
-        fontFamily = FontFamily.Cursive,
+        fontStyle = FontStyle.Normal,
+        fontWeight = FontWeight.Bold,
+        fontFamily = FontFamily.Default,
         letterSpacing = 10.sp, // espacio entre lieas
         lineHeight = 77.sp, // espacio entre renglones
         textDecoration = TextDecoration.None,
