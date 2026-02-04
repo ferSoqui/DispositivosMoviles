@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-//@Preview(showBackground = true)
+@Preview(showBackground = true)
 @Composable
 fun Pantalla2048() {
 
@@ -188,9 +188,8 @@ fun BotonInferior(simbolo: String) {
 }
 
 
-///////////////////
-@Preview(showBackground = true)
-@Composable
+
+
 
 
 
