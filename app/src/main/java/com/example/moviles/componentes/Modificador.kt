@@ -2,7 +2,6 @@ package com.example.moviles.componentes
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,24 +15,28 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+// Color dorado personalizado
 val GoldColor = Color(color = 0xFFFFC61F)
-@Preview(showBackground = true)
+
+@Preview(showBackground = true) // Vista previa
 @Composable
 fun Modificador (){
-    Text(text = "hola como estaaan",
+
+    Text(
+        text = "hola como estaaan", // Texto que se muestra
+
         modifier = Modifier
-            .background(Color(color = 0xFFE389A5))
-            .padding(8.dp)
-           // .background(Color.White)
-            .padding( vertical = 14.dp)
-           // .alpha(0.5f)
-           // .blur(0.8.dp)
-           // .border( width = 2.dp, Color.DarkGray)
-           // .shadow(elevation = 20.dp)
-            .rotate(degrees = 180f),
-        color =GoldColor,
-        fontSize = 12.sp
+            .background(Color(0xFFE389A5)) // Fondo rosa
+            .padding(8.dp) // Espacio interno
+            //.background(Color.White) // Otro fondo (comentado)
+            .padding(vertical = 14.dp) // Espacio arriba y abajo
+            //.alpha(0.5f) // Transparencia (comentado)
+            //.blur(0.8.dp) // Desenfoque (comentado)
+            //.border(2.dp, Color.DarkGray) // Borde (comentado)
+            //.shadow(20.dp) // Sombra (comentado)
+            .rotate(180f), // Rota el texto 180 grados
 
+        color = GoldColor, // Color del texto
+        fontSize = 12.sp // Tamaño del texto
     )
-
 }

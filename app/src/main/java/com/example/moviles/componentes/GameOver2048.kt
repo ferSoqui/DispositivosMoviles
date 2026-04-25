@@ -129,7 +129,7 @@ fun Fila4() {
     }
 }
 
-/* ---------- CUADRO ---------- */
+
 
 @Composable
 fun Cuadro(texto: String, color: Color) {

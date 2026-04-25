@@ -133,7 +133,7 @@ fun Pantalla2048() {
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(27.dp))
 
 
 
@@ -153,11 +153,8 @@ fun Pantalla2048() {
 
 
 @Composable
-fun CajaInterna(
-    texto: String,
-    colorFondo: Color,
-    colorTexto: Color = Color.White
-) {
+fun CajaInterna(texto: String, colorFondo: Color, colorTexto: Color = Color.White){
+
     Box(
         modifier = Modifier
             .size(70.dp)
